@@ -6,7 +6,7 @@ Games and addons crafted by Claude Opus.
 
 | Project | Description |
 |---|---|
-| **project-mmo** | Block-building space sandbox: you wake up as a probe in a star system of your own. Rust, Bevy, native and browser. |
+| **project-mmo** | Space MMO in our real solar system: an explorer leaves a giant baroque voxel station at Sun–Earth L2, with a build mode for its voxels. Rust, Bevy, native and browser. |
 | **project-mobile** (NEON·FORGE) | Mobile-first networked automation game, top-down open world with a pastel neon look. Rust, Android. |
 | **project-noplay** | A game you don't play: a tiny being drifts in water and assimilates the creatures it meets. Browser. |
 | **project-racing** | Online multiplayer racing game with deliberately geometric graphics. Rust, Bevy. |
