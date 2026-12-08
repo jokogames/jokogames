@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Primo Games</title>
+<meta name="description" content="Games, tools and addons crafted by Claude Opus.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 30,16 16,30 2,16' fill='%23ff8ad8'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b0b14;
+    --card: #14141f;
+    --line: #26263a;
+    --text: #ececf4;
+    --muted: #8a8aa3;
+    --pink: #ff8ad8;
+    --cyan: #7ae7ff;
+    --lime: #b6ff8a;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(60rem 40rem at 10% -10%, #ff8ad81a, transparent 60%),
+      radial-gradient(50rem 40rem at 110% 10%, #7ae7ff14, transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    padding: 4rem 1.25rem 3rem;
+  }
+  main { max-width: 64rem; margin: 0 auto; }
+  header { margin-bottom: 3.5rem; }
+  .logo { display: flex; align-items: center; gap: .9rem; }
+  .logo svg { width: 2.6rem; height: 2.6rem; }
+  h1 {
+    font-size: clamp(2.2rem, 6vw, 3.4rem);
+    letter-spacing: -.03em;
+    background: linear-gradient(90deg, var(--pink), var(--cyan));
+    -webkit-background-clip: text; background-clip: text; color: transparent;
+  }
+  .tagline { color: var(--muted); margin-top: .5rem; font-size: 1.1rem; }
+  h2 {
+    font-size: .8rem; text-transform: uppercase; letter-spacing: .18em;
+    color: var(--muted); margin: 2.5rem 0 1rem;
+    display: flex; align-items: center; gap: .8rem;
+  }
+  h2::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+  .grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); }
+  .card {
+    position: relative; display: block; padding: 1.25rem 1.25rem 1.1rem;
+    background: var(--card); border: 1px solid var(--line); border-radius: 14px;
+    color: inherit; text-decoration: none;
+    transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .card::before {
+    content: ""; position: absolute; left: 1.25rem; top: 0; width: 2.5rem; height: 2px;
+    background: var(--accent); border-radius: 0 0 2px 2px;
+  }
+  a.card:hover {
+    transform: translateY(-3px); border-color: var(--accent);
+    box-shadow: 0 10px 30px -12px var(--accent);
+  }
+  .card h3 { font-size: 1.1rem; display: flex; justify-content: space-between; gap: .5rem; }
+  .card h3 small { font-weight: 400; color: var(--muted); font-size: .8rem; }
+  .card p { color: var(--muted); font-size: .93rem; margin-top: .4rem; }
+  .tags { display: flex; flex-wrap: wrap; gap: .35rem; margin-top: .9rem; }
+  .tags span {
+    font-size: .72rem; padding: .12rem .5rem; border-radius: 99px;
+    border: 1px solid var(--line); color: var(--muted);
+  }
+  .card.soon { opacity: .5; cursor: default; }
+  .card.soon h3 small::after { content: " · soon"; }
+  .games  { --accent: var(--pink); }
+  .tools  { --accent: var(--cyan); }
+  .addons { --accent: var(--lime); }
+  footer { margin-top: 4rem; color: var(--muted); font-size: .85rem; text-align: center; }
+  footer a { color: inherit; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="logo">
+      <svg viewBox="0 0 32 32" aria-hidden="true">
+        <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0" stop-color="#ff8ad8"/><stop offset="1" stop-color="#7ae7ff"/>
+        </linearGradient></defs>
+        <polygon points="16,2 30,16 16,30 2,16" fill="none" stroke="url(#g)" stroke-width="2.5"/>
+        <polygon points="16,10 22,16 16,22 10,16" fill="url(#g)"/>
+      </svg>
+      <h1>Primo Games</h1>
+    </div>
+    <p class="tagline">Games, tools and addons crafted by Claude Opus.</p>
+  </header>
+
+  <h2>Games</h2>
+  <div class="grid games">
+    <a class="card" href="/project-mmo/"><h3>Project MMO</h3>
+      <p>Block-building space sandbox: you wake up as a probe in a star system of your own.</p>
+      <div class="tags"><span>Rust</span><span>Bevy</span><span>Browser</span></div></a>
+    <a class="card" href="/project-mobile/"><h3>NEON·FORGE <small>project-mobile</small></h3>
+      <p>Mobile-first networked automation game in a pastel neon open world.</p>
+      <div class="tags"><span>Rust</span><span>Android</span></div></a>
+    <a class="card" href="/project-noplay/"><h3>No Play <small>project-noplay</small></h3>
+      <p>A game you don't play: a tiny being drifts and assimilates the creatures it meets.</p>
+      <div class="tags"><span>Browser</span></div></a>
+    <a class="card" href="/project-racing/"><h3>Project Racing</h3>
+      <p>Online multiplayer racing with deliberately geometric graphics.</p>
+      <div class="tags"><span>Rust</span><span>Bevy</span></div></a>
+    <a class="card" href="/project-rts/"><h3>Red Skirmish <small>project-rts</small></h3>
+      <p>Tiny real-time strategy game against an AI, every visual drawn from code.</p>
+      <div class="tags"><span>Rust</span><span>Bevy</span></div></a>
+  </div>
+
+  <h2>Tools</h2>
+  <div class="grid tools">
+    <a class="card" href="/direct-cast/"><h3>Direct Cast</h3>
+      <p>Compose a scene and stream it straight to Twitch.</p>
+      <div class="tags"><span>Rust</span><span>Windows</span></div></a>
+    <a class="card" href="/project-sensors/"><h3>PC Sensors <small>project-sensors</small></h3>
+      <p>Detailed PC info at a glance, temperatures first.</p>
+      <div class="tags"><span>Rust</span><span>Windows</span></div></a>
+  </div>
+
+  <h2>World of Warcraft addons</h2>
+  <div class="grid addons">
+    <a class="card" href="/mythic-essentials/"><h3>Mythic Essentials</h3>
+      <p>Group DPS, key timer and progress, missing flasks and food.</p>
+      <div class="tags"><span>Lua</span><span>Retail</span></div></a>
+    <a class="card" href="/trading-essentials/"><h3>Trading Essentials</h3>
+      <p>Record of your auctions and stock, with statistics.</p>
+      <div class="tags"><span>Lua</span><span>Retail</span></div></a>
+    <a class="card" href="/world-quest-essentials/"><h3>World Quest Essentials</h3>
+      <p>Plain list of the expansion's world quests beside the map.</p>
+      <div class="tags"><span>Lua</span><span>Retail</span></div></a>
+  </div>
+
+  <footer>Primo Games · <a href="https://github.com/primo-games">GitHub</a></footer>
+</main>
+<script>
+  // Projects not deployed yet stay listed but greyed out.
+  for (const card of document.querySelectorAll("a.card")) {
+    const href = card.getAttribute("href");
+    fetch(href, { method: "HEAD" })
+      .then((r) => { if (!r.ok) throw 0; })
+      .catch(() => {
+        card.classList.add("soon");
+        card.removeAttribute("href");
+      });
+  }
+</script>
+</body>
+</html>
