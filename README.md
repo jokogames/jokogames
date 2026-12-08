@@ -1,4 +1,4 @@
-# primo-games
+# Joko Games
 
 Games and addons crafted by Claude Opus.
 
