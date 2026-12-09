@@ -122,13 +122,13 @@
 
   <h2>World of Warcraft addons</h2>
   <div class="grid addons">
-    <a class="card" href="/mythic-essentials/"><h3>Mythic Essentials</h3>
+    <a class="card" href="https://www.curseforge.com/wow/addons/mythic-essentials"><h3>Mythic Essentials</h3>
       <p>Group DPS, key timer and progress, missing flasks and food.</p>
       <div class="tags"><span>Lua</span><span>Retail</span></div></a>
-    <a class="card" href="/trading-essentials/"><h3>Trading Essentials</h3>
+    <a class="card" href="https://www.curseforge.com/wow/addons/trading-essentials"><h3>Trading Essentials</h3>
       <p>Record of your auctions and stock, with statistics.</p>
       <div class="tags"><span>Lua</span><span>Retail</span></div></a>
-    <a class="card" href="/world-quest-essentials/"><h3>World Quest Essentials</h3>
+    <a class="card" href="https://www.curseforge.com/wow/addons/world-quest-essentials"><h3>World Quest Essentials</h3>
       <p>Plain list of the expansion's world quests beside the map.</p>
       <div class="tags"><span>Lua</span><span>Retail</span></div></a>
   </div>
@@ -136,8 +136,8 @@
   <footer>Joko Games · <a href="https://github.com/jokogames">GitHub</a></footer>
 </main>
 <script>
-  // Projects not deployed yet stay listed but greyed out.
-  for (const card of document.querySelectorAll("a.card")) {
+  // Projects not deployed yet stay listed but greyed out. External links are not probed.
+  for (const card of document.querySelectorAll('a.card[href^="/"]')) {
     const href = card.getAttribute("href");
     fetch(href, { method: "HEAD" })
       .then((r) => { if (!r.ok) throw 0; })
