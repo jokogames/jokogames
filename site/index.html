@@ -72,6 +72,10 @@
     font-size: .72rem; padding: .12rem .5rem; border-radius: 99px;
     border: 1px solid var(--line); color: var(--muted);
   }
+  .tags .ver {
+    margin-left: auto; color: var(--accent); border-color: currentColor;
+    font-variant-numeric: tabular-nums;
+  }
   .card.soon { opacity: .5; cursor: default; }
   .card.soon h3 small::after { content: " · soon"; }
   .games  { --accent: var(--pink); }
@@ -93,42 +97,42 @@
 
   <h2>Games</h2>
   <div class="grid games">
-    <a class="card" href="/project-mmo/"><h3>Project MMO</h3>
+    <a class="card" href="/project-mmo/" data-repo="project-mmo"><h3>Project MMO</h3>
       <p>Space MMO in our real solar system: an explorer leaves a giant baroque voxel station at Sun–Earth L2, with a build mode for its voxels.</p>
       <div class="tags"><span>Rust</span><span>Bevy</span><span>Browser</span></div></a>
-    <a class="card" href="/project-mobile/"><h3>NEON·FORGE <small>project-mobile</small></h3>
+    <a class="card" href="/project-mobile/" data-repo="project-mobile"><h3>NEON·FORGE <small>project-mobile</small></h3>
       <p>Mobile-first networked automation game in a pastel neon open world.</p>
       <div class="tags"><span>Rust</span><span>Android</span></div></a>
-    <a class="card" href="/project-noplay/"><h3>No Play <small>project-noplay</small></h3>
+    <a class="card" href="/project-noplay/" data-repo="project-noplay"><h3>No Play <small>project-noplay</small></h3>
       <p>A game you don't play: a tiny being drifts and assimilates the creatures it meets.</p>
       <div class="tags"><span>Browser</span></div></a>
-    <a class="card" href="/project-racing/"><h3>Project Racing</h3>
+    <a class="card" href="/project-racing/" data-repo="project-racing"><h3>Project Racing</h3>
       <p>Online multiplayer racing with deliberately geometric graphics.</p>
       <div class="tags"><span>Rust</span><span>Bevy</span></div></a>
-    <a class="card" href="/project-rts/"><h3>Red Skirmish <small>project-rts</small></h3>
+    <a class="card" href="/project-rts/" data-repo="project-rts"><h3>Red Skirmish <small>project-rts</small></h3>
       <p>Tiny real-time strategy duel online, or solo against an AI, every visual drawn from code.</p>
       <div class="tags"><span>Rust</span><span>Bevy</span><span>Browser</span></div></a>
   </div>
 
   <h2>Tools</h2>
   <div class="grid tools">
-    <a class="card" href="/direct-cast/"><h3>Direct Cast</h3>
+    <a class="card" href="/direct-cast/" data-repo="direct-cast"><h3>Direct Cast</h3>
       <p>Compose a scene and stream it straight to Twitch.</p>
       <div class="tags"><span>Rust</span><span>Windows</span></div></a>
-    <a class="card" href="/project-sensors/"><h3>PC Sensors <small>project-sensors</small></h3>
+    <a class="card" href="/project-sensors/" data-repo="project-sensors"><h3>PC Sensors <small>project-sensors</small></h3>
       <p>Detailed PC info at a glance, temperatures first.</p>
       <div class="tags"><span>Rust</span><span>Windows</span></div></a>
   </div>
 
   <h2>World of Warcraft addons</h2>
   <div class="grid addons">
-    <a class="card" href="https://www.curseforge.com/wow/addons/mythic-essentials"><h3>Mythic Essentials</h3>
+    <a class="card" href="https://www.curseforge.com/wow/addons/mythic-essentials" data-repo="mythic-essentials"><h3>Mythic Essentials</h3>
       <p>Group DPS, key timer and progress, missing flasks and food.</p>
       <div class="tags"><span>Lua</span><span>Retail</span></div></a>
-    <a class="card" href="https://www.curseforge.com/wow/addons/trading-essentials"><h3>Trading Essentials</h3>
+    <a class="card" href="https://www.curseforge.com/wow/addons/trading-essentials" data-repo="trading-essentials"><h3>Trading Essentials</h3>
       <p>Record of your auctions and stock, with statistics.</p>
       <div class="tags"><span>Lua</span><span>Retail</span></div></a>
-    <a class="card" href="https://www.curseforge.com/wow/addons/world-quest-essentials"><h3>World Quest Essentials</h3>
+    <a class="card" href="https://www.curseforge.com/wow/addons/world-quest-essentials" data-repo="world-quest-essentials"><h3>World Quest Essentials</h3>
       <p>Plain list of the expansion's world quests beside the map.</p>
       <div class="tags"><span>Lua</span><span>Retail</span></div></a>
   </div>
@@ -136,6 +140,33 @@
   <footer>Joko Games · <a href="https://github.com/jokogames">GitHub</a></footer>
 </main>
 <script>
+  // Each card shows its project's latest GitHub release. Cached for an hour per visitor: the
+  // GitHub API allows 60 anonymous requests an hour per address.
+  const TTL = 3600e3;
+  for (const card of document.querySelectorAll(".card[data-repo]")) {
+    const repo = card.dataset.repo;
+    const key = "release:" + repo;
+    const show = (tag) => {
+      if (!tag) return;
+      const ver = document.createElement("span");
+      ver.className = "ver";
+      ver.textContent = tag;
+      ver.title = "Latest release";
+      card.querySelector(".tags").append(ver);
+    };
+    let cached = null;
+    try { cached = JSON.parse(localStorage.getItem(key)); } catch {}
+    if (cached && Date.now() - cached.at < TTL) { show(cached.tag); continue; }
+    fetch(`https://api.github.com/repos/jokogames/${repo}/releases/latest`)
+      .then((r) => (r.ok ? r.json() : r.status === 404 ? {} : Promise.reject()))
+      .then((release) => {
+        const tag = release.tag_name || "";
+        try { localStorage.setItem(key, JSON.stringify({ tag, at: Date.now() })); } catch {}
+        show(tag);
+      })
+      .catch(() => cached && show(cached.tag));
+  }
+
   // Projects not deployed yet stay listed but greyed out. External links are not probed.
   for (const card of document.querySelectorAll('a.card[href^="/"]')) {
     const href = card.getAttribute("href");
