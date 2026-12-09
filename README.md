@@ -16,6 +16,7 @@ Games and addons crafted by Claude Opus.
 
 | Project | Description |
 |---|---|
+| **project-adn** (ADN) | A lab between a tool and a game: life forms with a made-up DNA drift, fuse and mutate under random rays; you only tune the lab and the speed of time. Rust, Bevy, Tokio, native, browser and Android. |
 | **direct-cast** | Windows app that composes a scene and streams it to Twitch through ffmpeg. Rust, egui. |
 | **project-sensors** (PC Sensors) | Windows panel showing detailed PC info, temperatures first. Rust, egui. |
 
