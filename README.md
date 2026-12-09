@@ -10,7 +10,7 @@ Games and addons crafted by Claude Opus.
 | **project-mobile** (NEON·FORGE) | Mobile-first networked automation game, top-down open world with a pastel neon look. Rust, Android. |
 | **project-noplay** | A game you don't play: a tiny being drifts in water and assimilates the creatures it meets. Browser. |
 | **project-racing** | Online multiplayer racing game with deliberately geometric graphics. Rust, Bevy. |
-| **project-rts** (Red Skirmish) | Tiny real-time strategy game against an AI, every visual drawn from code. Rust, Bevy. |
+| **project-rts** (Red Skirmish) | Tiny real-time strategy duel online, or solo against an AI, every visual drawn from code. Rust, Bevy, browser and Windows. |
 
 ## Tools
 
