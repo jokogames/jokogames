@@ -1,0 +1,18 @@
+# Renders the logos of Joko Games (svg/) to every icon the projects ship: a tool run by hand when a
+# logo changes, never by a build. From this folder:
+#
+#   cargo run --release -- svg/factory.svg ../../games/factory/logo
+#
+# README.md says which files it writes and who reads them.
+[package]
+name = "joko-logos"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[workspace]
+
+[dependencies]
+resvg = "0.45"
+ico = "0.4"
+png = "0.17"

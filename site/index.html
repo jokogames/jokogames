@@ -5,25 +5,22 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Joko Games</title>
 <meta name="description" content="Games, tools and addons crafted by Claude Opus.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpolygon points='16,2 30,16 16,30 2,16' fill='%23ff8ad8'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%2317181b'/%3E%3Cpath d='M324 204V310A80 80 0 0 1 164 310' fill='none' stroke='%23f4f1ea' stroke-width='74'/%3E%3Ccircle cx='324' cy='126' r='54' fill='%23e2553d'/%3E%3C/svg%3E">
 <style>
   :root {
-    --bg: #0b0b14;
-    --card: #14141f;
-    --line: #26263a;
-    --text: #ececf4;
-    --muted: #8a8aa3;
-    --pink: #ff8ad8;
-    --cyan: #7ae7ff;
-    --lime: #b6ff8a;
+    --bg: #17181b;
+    --card: #1e1f23;
+    --line: #34353a;
+    --text: #f4f1ea;
+    --muted: #a5a29b;
+    --pink: #e8634b;
+    --cyan: #f4f1ea;
+    --lime: #a5a29b;
   }
   * { box-sizing: border-box; margin: 0; }
   body {
     min-height: 100vh;
-    background:
-      radial-gradient(60rem 40rem at 10% -10%, #ff8ad81a, transparent 60%),
-      radial-gradient(50rem 40rem at 110% 10%, #7ae7ff14, transparent 60%),
-      var(--bg);
+    background: var(--bg);
     color: var(--text);
     font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     padding: 4rem 1.25rem 3rem;
@@ -35,8 +32,7 @@
     font-size: clamp(3rem, 9vw, 4.6rem);
     font-weight: 900;
     letter-spacing: .06em;
-    background: linear-gradient(90deg, var(--pink), var(--cyan));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
+    color: var(--text);
   }
   .logo .sub {
     display: block; text-align: right; margin-top: .15rem;
@@ -97,32 +93,32 @@
 
   <h2>Games</h2>
   <div class="grid games">
-    <a class="card" href="/project-mmo/" data-repo="project-mmo"><h3>Project MMO</h3>
+    <a class="card" href="/mmo/" data-repo="mmo"><h3>MMO</h3>
       <p>Space MMO in our real solar system: an explorer leaves a giant baroque voxel station at Sun–Earth L2, with a build mode for its voxels.</p>
       <div class="tags"><span>Rust</span><span>Bevy</span><span>Browser</span></div></a>
-    <a class="card" href="/project-mobile/" data-repo="project-mobile"><h3>NEON·FORGE <small>project-mobile</small></h3>
+    <a class="card" href="/factory/" data-repo="factory"><h3>Factory </h3>
       <p>Mobile-first networked automation game in a pastel neon open world.</p>
       <div class="tags"><span>Rust</span><span>Android</span></div></a>
-    <a class="card" href="/project-noplay/" data-repo="project-noplay"><h3>No Play <small>project-noplay</small></h3>
+    <a class="card" href="/noplay/" data-repo="noplay"><h3>No Play </h3>
       <p>A game you don't play: a tiny being drifts and assimilates the creatures it meets.</p>
       <div class="tags"><span>Browser</span></div></a>
-    <a class="card" href="/project-racing/" data-repo="project-racing"><h3>Project Racing</h3>
+    <a class="card" href="/racing/" data-repo="racing"><h3>Racing</h3>
       <p>Online multiplayer racing with deliberately geometric graphics.</p>
       <div class="tags"><span>Rust</span><span>Bevy</span></div></a>
-    <a class="card" href="/project-rts/" data-repo="project-rts"><h3>Red Skirmish <small>project-rts</small></h3>
+    <a class="card" href="/rts/" data-repo="rts"><h3>Red Skirmish </h3>
       <p>Tiny real-time strategy duel online, or solo against an AI, every visual drawn from code.</p>
       <div class="tags"><span>Rust</span><span>Bevy</span><span>Browser</span></div></a>
   </div>
 
   <h2>Tools</h2>
   <div class="grid tools">
-    <a class="card" href="/adn/" data-repo="project-adn"><h3>ADN <small>project-adn</small></h3>
+    <a class="card" href="/adn/" data-repo="adn"><h3>ADN </h3>
       <p>A lab where life forms with a made-up DNA drift, fuse and mutate under random rays. Watch, tune, speed up time.</p>
       <div class="tags"><span>Rust</span><span>Bevy</span><span>Browser</span><span>Android</span></div></a>
     <a class="card" href="/direct-cast/" data-repo="direct-cast"><h3>Direct Cast</h3>
       <p>Compose a scene and stream it straight to Twitch.</p>
       <div class="tags"><span>Rust</span><span>Windows</span></div></a>
-    <a class="card" href="/project-sensors/" data-repo="project-sensors"><h3>PC Sensors <small>project-sensors</small></h3>
+    <a class="card" href="/sensors/" data-repo="sensors"><h3>PC Sensors </h3>
       <p>Detailed PC info at a glance, temperatures first.</p>
       <div class="tags"><span>Rust</span><span>Windows</span></div></a>
   </div>
