@@ -1,33 +1,45 @@
-# <img src="logos/svg/joko-games.svg" width="40" alt=""> Joko Games
+<p align="right"><sub><b>English</b> · <a href="README.fr.md">Français</a></sub></p>
 
-Games and addons crafted by Claude Opus.
+<p align="center"><a href="https://jokogames.com/"><img src="games/banner.svg" width="100%" alt="Joko Games"></a></p>
 
-## Games
+<p align="center">Five games to pick up and play.<br>Four of them run right in your browser, nothing to install.</p>
 
-| Project | Description |
-|---|---|
-| <img src="logos/svg/mmo.svg" width="24" alt=""> [**mmo**](https://github.com/jokogames/mmo) | Space MMO in our real solar system: an explorer leaves a giant baroque voxel station at Sun–Earth L2, with a build mode for its voxels. Rust, Bevy, native and browser. |
-| <img src="logos/svg/factory.svg" width="24" alt=""> [**factory**](https://github.com/jokogames/factory) | Mobile-first networked automation game, top-down open world with a pastel neon look. Rust, Android. |
-| <img src="logos/svg/noplay.svg" width="24" alt=""> [**noplay**](https://github.com/jokogames/noplay) | A game you don't play: a tiny being drifts in water and assimilates the creatures it meets. Browser. |
-| <img src="logos/svg/racing.svg" width="24" alt=""> [**racing**](https://github.com/jokogames/racing) | Online multiplayer racing game with deliberately geometric graphics. Rust, Bevy. |
-| <img src="logos/svg/rts.svg" width="24" alt=""> [**rts**](https://github.com/jokogames/rts) (Red Skirmish) | Tiny real-time strategy duel online, or solo against an AI, every visual drawn from code. Rust, Bevy, browser and Windows. |
+<table>
+<tr><td colspan="2">
+<a href="https://jokogames.com/racing/"><img src="games/racing.jpg" width="100%" alt="Racing"></a>
+<h3><img src="logos/svg/racing.svg" width="26" align="top" alt=""> Racing</h3>
+<p>Online arcade racing at full speed. Drift to charge a boost, jump and fly over the void, against up to fifteen others.</p>
+<p><sub><b>In beta</b> · Browser · Windows · Linux · Android</sub></p>
+<p><a href="https://jokogames.com/racing/play/"><img src="games/play-en.svg" height="36" alt="Play in the browser"></a> <a href="https://jokogames.com/racing/"><img src="games/download-en.svg" height="36" alt="Download"></a></p>
+</td></tr>
+<tr><td width="50%" valign="top">
+<a href="https://jokogames.com/mmo/"><img src="games/mmo.jpg" width="100%" alt="MMO"></a>
+<h3><img src="logos/svg/mmo.svg" width="26" align="top" alt=""> MMO</h3>
+<p>A space MMO in our real solar system. In 2144, leave the giant station Everlasting Encounter to look for a way out of the Big Rip.</p>
+<p><sub>Browser · Windows · Linux · Android</sub></p>
+<p><a href="https://jokogames.com/mmo/play/"><img src="games/play-en.svg" height="36" alt="Play in the browser"></a> <a href="https://jokogames.com/mmo/"><img src="games/download-en.svg" height="36" alt="Download"></a></p>
+</td><td width="50%" valign="top">
+<a href="https://jokogames.com/noplay/"><img src="games/noplay.jpg" width="100%" alt="No Play"></a>
+<h3><img src="logos/svg/noplay.svg" width="26" align="top" alt=""> No Play</h3>
+<p>A game you don't play. A tiny being drifts through the water and assimilates the creatures it meets.</p>
+<p><sub>Browser · Windows · Linux · macOS</sub></p>
+<p><a href="https://jokogames.com/noplay/play/"><img src="games/play-en.svg" height="36" alt="Play in the browser"></a> <a href="https://jokogames.com/noplay/"><img src="games/download-en.svg" height="36" alt="Download"></a></p>
+</td></tr>
+<tr><td width="50%" valign="top">
+<a href="https://jokogames.com/rts/"><img src="games/rts.jpg" width="100%" alt="Red Skirmish"></a>
+<h3><img src="logos/svg/rts.svg" width="26" align="top" alt=""> Red Skirmish</h3>
+<p>A tiny real-time strategy duel, blue against red. The first to lose their headquarters loses the match.</p>
+<p><sub>Browser · Windows · Linux · macOS</sub></p>
+<p><a href="https://jokogames.com/rts/play/"><img src="games/play-en.svg" height="36" alt="Play in the browser"></a> <a href="https://jokogames.com/rts/"><img src="games/download-en.svg" height="36" alt="Download"></a></p>
+</td><td width="50%" valign="top">
+<a href="https://jokogames.com/factory/"><img src="games/factory.svg" width="100%" alt="Factory"></a>
+<h3><img src="logos/svg/factory.svg" width="26" align="top" alt=""> Factory</h3>
+<p>Networked automation in a pastel neon open world, made for phones first. Solo, or with friends on your Wi&#8209;Fi.</p>
+<p><sub>Android · Windows · Linux · macOS</sub></p>
+<p><a href="https://jokogames.com/factory/"><img src="games/download-en.svg" height="36" alt="Download"></a></p>
+</td></tr>
+</table>
 
-## Tools
+<p align="center">All the games are on <a href="https://jokogames.com/">jokogames.com</a></p>
 
-| Project | Description |
-|---|---|
-| <img src="logos/svg/adn.svg" width="24" alt=""> [**adn**](https://github.com/jokogames/adn) | A lab between a tool and a game: life forms with a made-up DNA drift, fuse and mutate under random rays; you only tune the lab and the speed of time. Rust, Bevy, Tokio, native, browser and Android. |
-| <img src="logos/svg/direct-cast.svg" width="24" alt=""> [**direct-cast**](https://github.com/jokogames/direct-cast) | Windows app that composes a scene and streams it to Twitch through ffmpeg. Rust, egui. |
-| <img src="logos/svg/sensors.svg" width="24" alt=""> [**sensors**](https://github.com/jokogames/sensors) (PC Sensors) | Windows panel showing detailed PC info, temperatures first. Rust, egui. |
-
-## World of Warcraft addons
-
-Retail addons, only the essentials.
-
-| Project | Description |
-|---|---|
-| <img src="logos/svg/mythic-essentials.svg" width="24" alt=""> [**mythic-essentials**](https://github.com/jokogames/mythic-essentials) | Small Mythic+ window: group DPS, key timer and progress, missing flasks and food. |
-| <img src="logos/svg/trading-essentials.svg" width="24" alt=""> [**trading-essentials**](https://github.com/jokogames/trading-essentials) | Record of your auctions and stock, with statistics. |
-| <img src="logos/svg/world-quest-essentials.svg" width="24" alt=""> [**world-quest-essentials**](https://github.com/jokogames/world-quest-essentials) | Plain list of the current expansion's world quests beside the world map. |
-
-The logos of every project, and the tool that renders their icons, are in [`logos/`](logos/README.md).
+<p align="center"><sub>Joko Systems</sub></p>
